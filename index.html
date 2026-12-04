@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-BR" id="skill-enhancer-document">
+<head id="document-metadata">
+<meta charset="utf-8" id="document-meta-information">
+<base id="application-root-base" href="/skills_enhancer/">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" id="document-meta-information-2">
+<meta name="theme-color" content="#10151c" id="document-meta-information-3">
+<meta name="color-scheme" content="dark" id="document-meta-information-4">
+<title id="document-title">Skill Enhancer</title>
+<style id="application-visual-styles">
+:root{
+  color-scheme:dark;
+  --bg:#0a1a21; --surface:#10303b; --surface-2:#164352; --inset:#08202a;
+  --text:#eaf7f6; --muted:#7fa8ae; --stroke:rgba(95,240,222,.28);
+  --accent:#27b3a6; --accent-hi:#5ff0de; --accent-soft:#a6f6ec; --danger:#ff6b73;
+  --red:#d8353f; --gold:#f5b942; --orange:#ff9a5c;
+  --display:ui-rounded,"SF Pro Rounded",Nunito,"Baloo 2",Manrope,Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --panel-w:50vw;
+  --tilt:7deg; --persp:1700px;
+  --btn-teal:linear-gradient(180deg,#22978c 0%,#16807c 55%,#0f686b 100%);
+  --btn-red:linear-gradient(180deg,#e0454d 0%,#cc303b 55%,#a82131 100%);
+  --card:linear-gradient(180deg,rgba(19,58,70,.96),rgba(12,40,50,.97));
+  --card-hi:linear-gradient(180deg,rgba(24,74,88,.98),rgba(15,52,64,.98));
+  --sel:linear-gradient(180deg,#1f7f86,#145d68);
+  --grid:linear-gradient(rgba(95,240,222,.05) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(95,240,222,.05) 1px,transparent 1px) 0 0/22px 22px;
+  --ring:0 0 0 1px var(--accent-hi),0 0 16px rgba(95,240,222,.32),inset 0 0 18px rgba(95,240,222,.12);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(95,240,222,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);touch-action:pan-y;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;background:transparent;color:var(--text);
+  font-family:Manrope,Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* fundo: terreno verde-azulado com grade isométrica discreta e vinheta, como o mapa da referência */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 38% at 50% -4%,rgba(170,255,225,.28),transparent 70%),
+    repeating-linear-gradient(30deg,rgba(0,40,40,.09) 0 2px,transparent 2px 52px),
+    repeating-linear-gradient(150deg,rgba(0,40,40,.09) 0 2px,transparent 2px 52px),
+    radial-gradient(ellipse 120% 95% at 50% 35%,#2d9684 0%,#1d6c66 42%,#114447 75%,#08262c 100%)}
+/* moldura da tela: azul-petróleo escuro com grade de projeto, borda ciano e aro externo escuro */
+main{width:calc(100% - 20px);max-width:640px;margin:54px auto 30px;padding:0 16px 40px;
+  background:var(--grid),radial-gradient(ellipse 90% 30% at 50% 0%,rgba(95,240,222,.14),transparent 70%),linear-gradient(180deg,#10303b,#0a2029);
+  border:1px solid rgba(95,240,222,.38);border-radius:18px;
+  box-shadow:0 0 0 3px #071a20,0 0 0 4px rgba(95,240,222,.28),0 26px 50px rgba(0,0,0,.5),inset 0 0 50px rgba(0,0,0,.3);
+  transform:perspective(var(--persp)) rotateY(0deg);transform-origin:100% 50%;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+/* título em placa azul-petróleo com contorno ciano */
+h1{position:relative;isolation:isolate;display:table;margin:-30px auto 12px;padding:13px 28px 15px;
+  font-family:var(--display);font-size:clamp(22px,5.6vw,30px);font-weight:900;line-height:1.1;letter-spacing:.07em;text-transform:uppercase;text-align:center;
+  color:#fff;text-shadow:0 2px 0 rgba(3,28,34,.75);
+  filter:drop-shadow(0 4px 0 #061a20) drop-shadow(0 10px 12px rgba(0,0,0,.4))}
+h1::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid rgba(95,240,222,.58);border-radius:10px;
+  background:linear-gradient(180deg,rgba(95,240,222,.12),transparent 55%),linear-gradient(180deg,#164956,#0c303a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 0 rgba(4,26,32,.75)}
+.sub{color:var(--muted);margin:0 4px 22px;font-size:14px}
+h1+.sub{text-align:center;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent-soft)}
+h1+.sub::before,h1+.sub::after{content:"◆";color:var(--gold);font-size:8px;margin:0 10px;vertical-align:middle}
+.glass{background:var(--card);border:1px solid var(--stroke);border-radius:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.35)}
+form{padding:10px;display:flex;align-items:flex-end;gap:8px;margin-bottom:26px}
+textarea{width:100%;min-height:84px;resize:none;border:1px solid rgba(95,240,222,.22);border-radius:10px;padding:12px 14px;
+  background:var(--inset);color:var(--text);font:inherit;font-size:16px;line-height:1.4;outline:none;touch-action:manipulation;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.55);
+  -webkit-user-select:text;user-select:text}
+form #skill-description-input{flex:1;min-width:0;min-height:44px;height:44px;max-height:calc(1.4em * 5 + 22px);padding:10px 12px;overflow-y:hidden}
+textarea::placeholder{color:rgba(160,205,210,.45)}
+textarea:focus{border-color:var(--accent-hi);box-shadow:inset 0 2px 8px rgba(0,0,0,.55),0 0 0 2px rgba(95,240,222,.22)}
+/* botão teal estilo "PURCHASE PLOT", com base 3D */
+button.send{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(166,246,236,.55);border-radius:8px;padding:0;color:#fff;cursor:pointer;background:var(--btn-teal);
+  box-shadow:0 4px 0 #0b4f55,0 8px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  touch-action:manipulation;transition:transform .12s,box-shadow .12s,filter .15s,opacity .15s}
+button.send svg{width:20px;height:20px;display:block}
+button.send:hover{filter:brightness(1.1)}
+button.send:active{transform:translateY(3px);box-shadow:0 1px 0 #0b4f55,0 3px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+button.send:disabled{opacity:.45;filter:saturate(.5)}
+.head{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px;color:var(--muted);
+  font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+/* título da lista como o cartão "ASHFALL FOREST" */
+.head #skill-list-heading{padding:8px 16px;border-radius:6px;color:#fff;background:var(--sel);border:1px solid rgba(95,240,222,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 0 rgba(4,26,32,.7)}
+.head #skill-item-count{color:var(--gold)}
+/* contador como o saldo de moedas */
+.head #skill-item-count:not(:empty){display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;background:#06161c;
+  border:1px solid rgba(245,185,66,.35);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.head #skill-item-count:not(:empty)::before{content:"";width:16px;height:16px;border-radius:50%;border:1px solid #7a4a06;
+  background:radial-gradient(circle at 35% 30%,#ffe08a,#f5b942 55%,#b97a14)}
+#skill-list-container{display:flex;flex-direction:column;gap:10px}
+.item{position:relative;display:flex;align-items:center;gap:12px;padding:14px 10px 14px 14px;border-radius:10px;touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;transition:transform .2s,opacity .2s,background .2s,border-color .2s}
+.item:hover{background:var(--card-hi);border-color:transparent}
+.item:hover::after,.item.armed::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:var(--ring)}
+/* número como o ícone quadrado das linhas da lista */
+.item .n{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-size:14px;font-weight:900;
+  color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.5);background:linear-gradient(180deg,#1f8a90,#0f4b57);border:1px solid rgba(95,240,222,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 rgba(3,22,28,.7)}
+.item:nth-child(3n+2) .n{color:#3b2403;text-shadow:0 1px 0 rgba(255,235,170,.5);background:linear-gradient(180deg,#f0bd4a,#c28218);border-color:rgba(255,214,120,.85)}
+.item:nth-child(3n) .n{background:linear-gradient(180deg,#d95560,#9b2434);border-color:rgba(255,160,150,.75)}
+.item .t{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .del{flex:none;width:30px;height:30px;border:1px solid rgba(95,240,222,.2);border-radius:8px;background:rgba(4,22,28,.7);color:var(--muted);font-size:13px;cursor:pointer;touch-action:manipulation}
+.item .del:hover{background:rgba(255,107,115,.2);color:var(--danger);border-color:rgba(255,107,115,.5)}
+.item.ph{opacity:.25}
+.item.armed{transform:scale(.98);background:var(--sel);border-color:var(--accent-hi)}
+.ghost{position:fixed;z-index:50;margin:0;pointer-events:none;transform:scale(1.02);background:var(--card-hi);
+  box-shadow:0 16px 38px rgba(0,0,0,.65),0 0 20px rgba(95,240,222,.3);border-color:var(--accent-hi)}
+.crumbs{display:none;align-items:center;gap:10px;margin:0 4px 14px}
+.crumbs button{border:0;background:none;color:var(--accent-soft);font-family:var(--display);font-size:13px;font-weight:800;
+  cursor:pointer;padding:6px 4px;touch-action:manipulation}
+.crumbs .back{flex:none;padding:9px 16px;border-radius:8px;background:var(--card);color:var(--text);border:1px solid rgba(95,240,222,.4);box-shadow:0 3px 0 rgba(3,22,28,.7)}
+.crumbs .back:hover{background:var(--card-hi)}
+.trail{display:flex;align-items:center;gap:2px;overflow-x:auto;white-space:nowrap;min-width:0;color:var(--muted);scrollbar-width:none}
+.trail::-webkit-scrollbar{display:none}
+.trail button{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+/* indicador de sub-itens como o mini botão "BUY" */
+.item .meta{flex:none;padding:4px 11px;border-radius:6px;background:var(--btn-teal);border:1px solid rgba(166,246,236,.5);color:#fff;text-shadow:0 1px 0 rgba(0,40,45,.6);
+  font-family:var(--display);font-size:13px;font-weight:900;box-shadow:0 2px 0 #0b4f55,inset 0 1px 0 rgba(255,255,255,.3)}
+.empty{text-align:center;color:var(--muted);padding:34px 20px;font-size:14px}
+body.dragging{cursor:grabbing}
+
+/* ---------- Painel lateral (split view) ---------- */
+.panel{position:fixed;z-index:30;top:0;right:0;bottom:0;
+  width:var(--panel-w);display:flex;flex-direction:column;gap:14px;border-radius:0;border-width:0 0 0 1px;border-color:rgba(95,240,222,.4);
+  padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px));
+  background:var(--grid),radial-gradient(ellipse 80% 24% at 50% 0%,rgba(95,240,222,.14),transparent 70%),linear-gradient(180deg,#10303b,#0a2029);
+  transform:translateX(100%);visibility:hidden;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.panel.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s}
+@media (min-width:860px){
+  body{transition:padding-right .4s cubic-bezier(.2,.8,.2,1)}
+  body.split{padding-right:var(--panel-w)}
+
+  /* Split view: as duas telas ficam anguladas para trás, uma de frente para a outra */
+  body.split main{transform:perspective(var(--persp)) rotateY(calc(var(--tilt) * .8))}
+  /* largura e margens menores: reservam espaço para a borda externa crescer com a perspectiva sem ser cortada */
+  .panel{top:max(32px,5vh);right:4vw;bottom:max(32px,5vh);width:44vw;
+    border-width:1px;border-radius:16px;
+    transform-origin:0% 50%;
+    transform:perspective(var(--persp)) translateX(110%) rotateY(calc(var(--tilt) * -3));
+    box-shadow:0 0 0 3px #071a20,0 0 0 4px rgba(95,240,222,.28),24px 24px 60px rgba(0,0,0,.65),0 0 40px rgba(40,200,180,.12),inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 40px rgba(0,0,0,.3)}
+  .panel.open{transform:perspective(var(--persp)) translateX(0) rotateY(calc(var(--tilt) * -1))}
+  /* brilho suave na borda externa (mais próxima), dá profundidade */
+  .panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(270deg,rgba(255,255,255,.045),transparent 35%)}
+}
+@media (max-width:859px){
+  .panel{top:0;right:0;bottom:0;left:0;width:auto;border-width:0;
+    padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  body.split{overflow:hidden}
+}
+.p-head{display:flex;align-items:flex-start;gap:8px}
+/* nome do item como o cartão de território */
+.p-title{flex:1;min-width:0;min-height:0;height:auto;overflow:hidden;border:1px solid rgba(95,240,222,.35);border-radius:10px;padding:6px 10px;
+  background:linear-gradient(180deg,rgba(27,92,102,.55),rgba(16,58,68,.55));color:#fff;font-family:var(--display);font-size:22px;font-weight:900;line-height:1.25;text-align:center;cursor:text;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.p-title:hover{background:linear-gradient(180deg,rgba(33,108,119,.65),rgba(20,70,82,.65))}
+.p-title:focus{background:var(--inset);border-color:var(--accent-hi);box-shadow:inset 0 2px 8px rgba(0,0,0,.55),0 0 0 2px rgba(95,240,222,.22)}
+/* fechar redondo com aro ciano e X vermelho */
+.p-close{flex:none;width:34px;height:34px;margin-top:3px;border:2px solid var(--accent-hi);border-radius:50%;background:radial-gradient(circle at 50% 35%,#16424d,#071a20);
+  color:var(--danger);font-size:13px;font-weight:900;cursor:pointer;touch-action:manipulation;
+  box-shadow:0 0 12px rgba(95,240,222,.3),inset 0 1px 0 rgba(255,255,255,.15)}
+.p-close:hover{filter:brightness(1.3)}
+.seg{display:flex;gap:6px;padding:5px;border-radius:12px;background:var(--inset);border:1px solid var(--stroke);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+.seg button{position:relative;flex:1;border:0;border-radius:8px;padding:9px 8px;background:transparent;color:var(--muted);
+  font-family:var(--display);font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;
+  cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{color:var(--text)}
+.seg button[aria-selected=true]{background:var(--sel);color:#fff;box-shadow:0 0 0 1px var(--accent-hi),0 0 12px rgba(95,240,222,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+#skill-detail-tabs{overflow-x:auto;scrollbar-width:thin}
+#skill-detail-tabs button{flex:0 0 auto;min-width:max-content;padding-inline:12px}
+.p-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.pview{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#27b3a6 rgba(0,0,0,.25)}
+.pview[hidden]{display:none}
+.pview[data-view=notas]{overflow:hidden}
+.p-notes{flex:1;min-height:200px;height:100%}
+/* botão vermelho com a mesma moldura e relevo do selo "Sub-itens" */
+.p-add{align-self:center;flex:none;border:1px solid rgba(255,190,190,.6);border-radius:6px;padding:8px 16px;background:var(--btn-red);color:#fff;
+  font-family:var(--display);font-size:14px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 0 rgba(90,10,22,.6);cursor:pointer;touch-action:manipulation;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 0 rgba(52,8,15,.7);transition:filter .15s,transform .12s,box-shadow .12s}
+.p-add:hover{filter:brightness(1.12)}
+.p-add:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(52,8,15,.7),inset 0 1px 0 rgba(255,255,255,.22)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.cell{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--inset);border:1px solid rgba(95,240,222,.3);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:1px solid rgba(95,240,222,.4);border-radius:50%;background:rgba(6,22,28,.88);color:#fff;font-size:12px;cursor:pointer;touch-action:manipulation}
+.cell .x:hover{background:var(--danger);border-color:transparent}
+.cell.missing::after{content:"Indisponível neste aparelho";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;font-size:12px;color:var(--muted)}
+.p-warn{margin:0;font-size:13px;color:var(--danger)}
+.tab-opts{display:flex;flex-direction:column;gap:8px}
+.tab-opts-title{margin:0;font-size:13px;color:var(--muted)}
+.tab-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(95,240,222,.3);border-radius:10px;background:var(--inset);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation;user-select:none}
+.tab-opt:hover{border-color:var(--accent-hi)}
+.tab-opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.tab-opt .tab-opt-name{flex:1;font-family:var(--display);font-size:13px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--text)}
+.tab-opt .tab-opt-note{font-size:12px;color:var(--muted)}
+.tab-opt.locked{cursor:default;opacity:.75}
+.tab-opt.locked input{cursor:not-allowed}
+.seg button[hidden]{display:none}
+
+/* Menu próprio exibido no clique com o botão direito */
+.context-menu{position:fixed;z-index:1000;min-width:190px;padding:6px;border:1px solid rgba(95,240,222,.55);border-radius:10px;background:linear-gradient(180deg,#164352,#0a2029);box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)}
+.context-menu[hidden]{display:none}
+.context-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:6px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.context-menu button:hover,.context-menu button:focus-visible{outline:none;background:var(--sel);color:#fff}
+.context-menu button[data-action="remove-skill"],.context-menu button[data-action="remove-image"]{color:var(--danger)}
+</style>
+</head>
+<body id="skill-enhancer-screen">
+<main id="skill-management-workspace">
+  <h1 id="application-title">Skill Enhancer</h1>
+  <p class="sub" id="informational-message">Liste as skills que você quer melhorar.</p>
+
+  <form id="skill-entry-form" class="glass" autocomplete="off">
+    <textarea id="skill-description-input" rows="1" placeholder="Qual skill você quer melhorar?" maxlength="500"></textarea>
+    <button class="send" type="submit" id="add-skill-submit-button" aria-label="Enviar" title="Enviar" disabled><svg viewBox="0 0 24 24" aria-hidden="true" id="submit-action-icon"><path d="M21.7 2.3 14.2 21c-.3.8-1.4.8-1.7 0l-3.2-7-7-3.2c-.8-.3-.8-1.4 0-1.7l18.7-7.5c.7-.3 1.3.3 1 1Zm-10.2 10.2 2.2 4.8 4.5-11.2-6.7 6.4Zm-1.5-1.5 6.4-6.7L5.2 8.8l4.8 2.2Z" fill="currentColor" id="submit-action-icon-shape"/></svg></button>
+  </form>
+
+  <nav id="skill-navigation-breadcrumbs" class="crumbs"></nav>
+  <div class="head" id="skill-list-header"><span id="skill-list-heading">Minhas skills</span><span id="skill-item-count"></span></div>
+  <div id="skill-list-container"></div>
+  <p class="sub" id="data-sync-status" role="status" aria-live="polite" style="text-align:center;margin-top:16px">Carregando dados…</p>
+  <p class="sub" id="skill-list-usage-hint" style="text-align:center;margin-top:16px"></p>
+</main>
+
+<aside id="skill-details-panel" class="panel glass" aria-label="Detalhes do item" aria-hidden="true" inert>
+  <div class="p-head" id="skill-detail-header">
+    <textarea id="skill-title-editor" class="p-title" rows="1" maxlength="500" aria-label="Nome do item"></textarea>
+    <button id="close-skill-details-button" class="p-close" type="button" aria-label="Fechar painel">✕</button>
+  </div>
+  <div class="seg" role="tablist" aria-label="Seções do item" id="skill-detail-tabs">
+    <button type="button" role="tab" data-tab="notas" aria-selected="true" id="skill-notas-tab">Notas</button>
+    <button type="button" role="tab" data-tab="galeria" aria-selected="false" id="skill-galeria-tab">Galeria</button>
+    <button type="button" role="tab" data-tab="questoes" aria-selected="false" id="skill-questions-tab">Questões</button>
+    <button type="button" role="tab" data-tab="treinos" aria-selected="false" id="skill-training-tab">Treinos</button>
+    <button type="button" role="tab" data-tab="checklist" aria-selected="false" id="skill-checklist-tab">Check List</button>
+    <button type="button" role="tab" data-tab="settings" aria-selected="false" id="skill-settings-tab">Settings</button>
+  </div>
+  <div class="p-body" id="skill-detail-tab-content">
+    <section class="pview" data-view="notas" role="tabpanel" id="skill-notas-panel">
+      <textarea id="skill-notes-editor" class="p-notes" placeholder="Escreva suas notas…"></textarea>
+    </section>
+    <section class="pview" data-view="galeria" role="tabpanel" hidden id="skill-galeria-panel">
+      <button id="add-gallery-images-button" class="p-add" type="button">＋ Adicionar imagens</button>
+      <input id="gallery-image-file-input" type="file" accept="image/*" multiple hidden>
+      <p id="gallery-storage-warning" class="p-warn" hidden></p>
+      <p id="gallery-empty-state" class="empty">Nenhuma imagem ainda. Adicione ou arraste imagens e GIFs aqui.</p>
+      <div id="skill-image-gallery" class="grid"></div>
+    </section>
+    <section class="pview" data-view="questoes" role="tabpanel" hidden id="skill-questions-panel"></section>
+    <section class="pview" data-view="treinos" role="tabpanel" hidden id="skill-training-panel"></section>
+    <section class="pview" data-view="checklist" role="tabpanel" hidden id="skill-checklist-panel"></section>
+    <section class="pview" data-view="settings" role="tabpanel" hidden id="skill-settings-panel"></section>
+  </div>
+</aside>
+
+<aside id="site-details-panel" class="panel glass" aria-label="Configurações gerais do site" aria-hidden="true" inert>
+  <div id="site-settings-header" class="p-head">
+    <div id="site-settings-title" class="p-title">Configurações gerais</div>
+    <button id="close-site-settings-button" class="p-close" type="button" aria-label="Fechar configurações">✕</button>
+  </div>
+  <div id="site-settings-tabs" class="seg" role="tablist" aria-label="Seções das configurações gerais">
+    <button id="site-notes-tab" type="button" role="tab" data-site-tab="notar" aria-selected="true">Notar</button>
+    <button id="site-home-tab" type="button" role="tab" data-site-tab="home" aria-selected="false">Home</button>
+  </div>
+  <div id="site-settings-content" class="p-body">
+    <section id="site-notes-panel" class="pview" data-site-view="notar" role="tabpanel">
+      <textarea id="site-notes-editor" class="p-notes" placeholder="Anotações gerais do site…"></textarea>
+    </section>
+    <section id="site-home-panel" class="pview" data-site-view="home" role="tabpanel" hidden></section>
+  </div>
+</aside>
+
+<aside id="workspace-settings-panel" class="panel glass" aria-label="Configurações do workspace de skills" aria-hidden="true" inert>
+  <div id="workspace-settings-header" class="p-head">
+    <div id="workspace-settings-title" class="p-title">Configurações do workspace</div>
+    <button id="close-workspace-settings-button" class="p-close" type="button" aria-label="Fechar configurações do workspace">✕</button>
+  </div>
+  <div id="workspace-settings-tabs" class="seg" role="tablist" aria-label="Seções das configurações do workspace">
+    <button id="workspace-notes-tab" type="button" role="tab" data-workspace-tab="notes" aria-selected="true" aria-controls="workspace-notes-panel">Notas</button>
+    <button id="workspace-empty-tab" type="button" role="tab" data-workspace-tab="empty" aria-selected="false" aria-controls="workspace-empty-panel">Vazia</button>
+  </div>
+  <div id="workspace-settings-content" class="p-body">
+    <section id="workspace-notes-panel" class="pview" data-workspace-view="notes" role="tabpanel" aria-labelledby="workspace-notes-tab">
+      <textarea id="workspace-notes-editor" class="p-notes" placeholder="Anotações do workspace…"></textarea>
+    </section>
+    <section id="workspace-empty-panel" class="pview" data-workspace-view="empty" role="tabpanel" aria-labelledby="workspace-empty-tab" hidden></section>
+  </div>
+</aside>
+
+<div id="site-context-menu" class="context-menu" role="menu" aria-label="Ações do elemento" hidden>
+  <button id="context-settings-action" type="button" role="menuitem" data-action="settings" hidden>Settings</button>
+  <button id="context-add-skill-action" type="button" role="menuitem" data-action="add-skill" hidden>Adicionar skill</button>
+  <button id="context-close-workspace-settings-action" type="button" role="menuitem" data-action="close-workspace-settings" hidden>Fechar Settings do workspace</button>
+  <button id="context-open-skill-action" type="button" role="menuitem" data-action="open-skill" hidden>Abrir skill</button>
+  <button id="context-remove-skill-action" type="button" role="menuitem" data-action="remove-skill" hidden>Remover skill</button>
+  <button id="context-remove-image-action" type="button" role="menuitem" data-action="remove-image" hidden>Remover imagem</button>
+  <button id="context-add-gallery-images-action" type="button" role="menuitem" data-action="add-gallery-images" hidden>Adicionar imagens</button>
+  <button id="context-close-skill-panel-action" type="button" role="menuitem" data-action="close-skill-panel" hidden>Fechar painel da skill</button>
+  <button id="context-close-site-settings-action" type="button" role="menuitem" data-action="close-site-settings" hidden>Fechar Settings</button>
+  <button id="context-focus-skill-input-action" type="button" role="menuitem" data-action="focus-skill-input" hidden>Focar campo de skill</button>
+</div>
+
+<script id="application-interaction-logic">
+(function(){
+  var KEY='skill-enhancer:items', items=[],ready=false,saveQueue=Promise.resolve();
+  var list=document.getElementById('skill-list-container'), txt=document.getElementById('skill-description-input'),
+      btn=document.getElementById('add-skill-submit-button'), form=document.getElementById('skill-entry-form'),
+      count=document.getElementById('skill-item-count'), hint=document.getElementById('skill-list-usage-hint'),
+      sync=document.getElementById('data-sync-status');
+  var isTouch=matchMedia('(pointer:coarse)').matches;
+  var path=[],suppress=false,seen={},idsChanged=false,panelOpen=false,siteSettingsOpen=false,workspaceSettingsOpen=false,tab='notas',shownId=null;
+  var TAB_DEFS=[['notas','Notas'],['galeria','Galeria'],['questoes','Questões'],['treinos','Treinos'],['checklist','Check List']];
+  var TAB_IDS=TAB_DEFS.map(function(d){return d[0]});
+  function ensureTabs(x){
+    x.tabs=Array.isArray(x.tabs)?TAB_IDS.filter(function(t){return x.tabs.indexOf(t)>-1}):TAB_IDS.slice();
+    return x.tabs;
+  }
+  function newId(){var id;do{id=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10)}while(seen[id]);seen[id]=1;return id}
+  function norm(l){l.forEach(function(x){if(!x.id||seen[x.id]){x.id=newId();idsChanged=true}else seen[x.id]=1;if(!Array.isArray(x.children))x.children=[];
+    if(typeof x.notes!=='string')x.notes='';
+    ensureTabs(x);
+    x.gallery=Array.isArray(x.gallery)?x.gallery.filter(function(g){return g&&typeof g.id==='string'}):[];
+    norm(x.children)})}
+  items=items.filter(function(x){return x&&typeof x.text==='string'});
+  norm(items);
+  function nodes(){var l=items,out=[];for(var i=0;i<path.length;i++){var f=null;for(var j=0;j<l.length;j++)if(l[j].id===path[i]){f=l[j];break}if(!f){path=path.slice(0,i);break}out.push(f);l=f.children}return out}
+  function cur(){var n=nodes();return n.length?n[n.length-1].children:items}
+  function short(s){return s.length>30?s.slice(0,30)+'…':s}
+  function routeBase(){return new URL('.',document.baseURI)}
+  function readRouteSkillId(){
+    var basePath=routeBase().pathname,pathname=location.pathname;
+    if(pathname.indexOf(basePath)!==0)return null;
+    var remainder=pathname.slice(basePath.length).replace(/\/$/,'');
+    if(!remainder||remainder.indexOf('/')!==-1)return null;
+    try{return decodeURIComponent(remainder)}catch(e){return remainder}
+  }
+  function writeRouteSkillId(id,replace){
+    var target=id?new URL(encodeURIComponent(id),routeBase()):routeBase();
+    history[replace?'replaceState':'pushState']({skillId:id||null},'',target.pathname);
+  }
+  function findSkillPath(list,id,parents){
+    for(var i=0;i<list.length;i++){
+      var next=parents.concat(list[i].id);
+      if(String(list[i].id)===id)return next;
+      var found=findSkillPath(list[i].children||[],id,next);if(found)return found;
+    }
+    return null;
+  }
+  function openSkillFromRoute(id){
+    if(!id){path=[];panelOpen=false;return}
+    var found=findSkillPath(items,id,[]);
+    if(!found){path=[];panelOpen=false;return}
+    path=found;panelOpen=true;
+  }
+  window.addEventListener('popstate',function(){if(!ready)return;openSkillFromRoute(readRouteSkillId());render()});
+  function sendSnapshot(snapshot){
+    return fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({payload:JSON.parse(snapshot)})})
+      .then(function(r){return r.json().then(function(data){if(!r.ok)throw new Error(data.error||'Falha ao salvar');return data})});
+  }
+  function save(){
+    if(!ready)return;
+    var snapshot=JSON.stringify(items);
+    sync.textContent='Salvando no banco…';
+    saveQueue=saveQueue.catch(function(){}).then(function(){return sendSnapshot(snapshot)})
+      .then(function(){sync.textContent='Salvo no banco de dados.'})
+      .catch(function(){sync.textContent='Não foi possível salvar no banco de dados. Verifique a conexão.'});
+  }
+
+  function load(){
+    var legacy=null;
+    try{legacy=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+    if(!Array.isArray(legacy))legacy=null;
+    fetch('api.php',{headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().then(function(data){if(!r.ok)throw new Error(data.error||'Falha ao carregar');return data})})
+      .then(function(data){
+        var importing=data.payload===null&&legacy!==null;
+        items=Array.isArray(data.payload)?data.payload:(importing?legacy:[]);
+        items=items.filter(function(x){return x&&typeof x.text==='string'});
+        idsChanged=false;norm(items);var migratedIds=idsChanged;ready=true;txt.disabled=false;
+        openSkillFromRoute(readRouteSkillId());render();
+        if(importing){
+          saveQueue=saveQueue.then(function(){return sendSnapshot(JSON.stringify(items))});
+          saveQueue.then(function(){try{localStorage.removeItem(KEY)}catch(e){}sync.textContent='Dados antigos importados para o banco de dados.'})
+            .catch(function(){sync.textContent='Dados antigos carregados, mas a importação para o banco falhou.'});
+        }else if(migratedIds)save();
+        else sync.textContent='Dados carregados do banco de dados.';
+      })
+      .catch(function(){
+        items=legacy||[];items=items.filter(function(x){return x&&typeof x.text==='string'});
+        idsChanged=false;norm(items);var migratedIds=idsChanged;ready=true;txt.disabled=false;
+        openSkillFromRoute(readRouteSkillId());render();
+        if(migratedIds){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+        sync.textContent='Banco indisponível. As alterações não serão sincronizadas.';
+      });
+  }
+
+  function render(){
+    var ns=nodes(),l=cur(),deep=ns.length>0;
+    list.innerHTML='';
+    var c=document.getElementById('skill-navigation-breadcrumbs');c.innerHTML='';c.style.display=deep?'flex':'none';
+    if(deep){
+      var bk=document.createElement('button');bk.id='skill-navigation-back-button';bk.type='button';bk.className='back';bk.textContent='‹ Voltar';
+      bk.onclick=function(){path.pop();writeRouteSkillId(path.length?path[path.length-1]:null);render()};c.appendChild(bk);
+      var tr=document.createElement('div');tr.id='skill-breadcrumb-trail';tr.className='trail';
+      var rb=document.createElement('button');rb.id='skill-breadcrumb-home-link';rb.type='button';rb.textContent='Início';rb.onclick=function(){path=[];writeRouteSkillId(null);render()};tr.appendChild(rb);
+      ns.forEach(function(n,i){
+        var s=document.createElement('span');s.id='skill-breadcrumb-separator-'+i;s.textContent='›';tr.appendChild(s);
+        var b=document.createElement('button');b.id='skill-breadcrumb-item-'+n.id;b.type='button';b.textContent=n.text;
+        b.onclick=function(){path=path.slice(0,i+1);writeRouteSkillId(path[path.length-1]||null);render()};tr.appendChild(b);
+      });
+      c.appendChild(tr);
+    }
+    document.getElementById('skill-list-heading').textContent=deep?'Sub-itens':'Minhas skills';
+    txt.placeholder=deep?'Novo sub-item em “'+short(ns[ns.length-1].text)+'”':'Qual skill você quer melhorar?';
+    if(!l.length){
+      var e=document.createElement('div');e.id='empty-skill-list-state';e.className='glass empty';e.textContent=deep?'Nenhum sub-item ainda. Adicione o primeiro acima.':'Nenhuma skill ainda. Adicione a primeira acima.';list.appendChild(e);
+    }
+    l.forEach(function(it,i){
+      var d=document.createElement('div');d.id='skill-record-'+it.id;d.className='item glass';d.dataset.id=it.id;
+      var n=document.createElement('span');n.id='skill-record-position-'+it.id;n.className='n';n.textContent=i+1;
+      var t=document.createElement('span');t.id='skill-record-name-'+it.id;t.className='t';t.textContent=it.text;
+      var m=document.createElement('span');m.id='skill-record-subitem-count-'+it.id;m.className='meta';m.textContent=(it.children.length?it.children.length+' ':'')+'›';
+      var x=document.createElement('button');x.id='remove-skill-record-'+it.id;x.className='del';x.type='button';x.setAttribute('aria-label','Remover');x.textContent='✕';
+      d.append(n,t,m,x);list.appendChild(d);
+    });
+    count.textContent=l.length?l.length+(l.length===1?' item':' itens'):'';
+    syncPanel();
+    hint.textContent=l.length>1?(isTouch?'Toque para abrir. Segure 1 segundo para reordenar.':'Clique para abrir. Arraste para reordenar.'):(l.length?'Toque no item para abrir seus sub-itens.':'');
+  }
+
+  function growInput(){
+    txt.style.height='auto';
+    var max=parseFloat(getComputedStyle(txt).maxHeight),height=Math.min(txt.scrollHeight,max);
+    txt.style.height=height+'px';
+    txt.style.overflowY=txt.scrollHeight>max?'auto':'hidden';
+  }
+  txt.addEventListener('input',function(){btn.disabled=!txt.value.trim();growInput()});
+  window.addEventListener('resize',growInput);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var v=txt.value.trim();if(!v)return;
+    cur().push({id:newId(),text:v,children:[]});
+    txt.value='';btn.disabled=true;growInput();save();render();
+  });
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('.del');
+    if(!b){var it=e.target.closest('.item');if(it&&!suppress){closeSiteSettings();closeWorkspaceSettings();path.push(it.dataset.id);panelOpen=true;writeRouteSkillId(it.dataset.id);render()}return}
+    var id=b.closest('.item').dataset.id,l=cur();
+    for(var k=0;k<l.length;k++)if(l[k].id===id){purge(l[k]);l.splice(k,1);break}
+    save();render();
+  });
+
+  /* ---------- Reordenar (arrastar) ---------- */
+  var st=null; // estado do gesto
+  var dragging=false;
+
+  list.addEventListener('pointerdown',function(e){
+    if(st||e.target.closest('.del'))return;
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    var el=e.target.closest('.item');if(!el)return;
+    st={el:el,id:e.pointerId,type:e.pointerType,x:e.clientX,y:e.clientY,lastY:e.clientY,timer:null,ghost:null,oy:0};
+    if(e.pointerType==='touch'){
+      el.classList.add('armed');
+      st.timer=setTimeout(activate,1000); // segurar 1s sem mover
+    }
+    window.addEventListener('pointermove',move,{passive:false});
+    window.addEventListener('pointerup',end);
+    window.addEventListener('pointercancel',end);
+  });
+
+  function activate(){
+    if(!st||dragging)return;
+    var el=st.el,r=el.getBoundingClientRect();
+    dragging=true;st.timer=null;
+    var g=el.cloneNode(true);g.id+='-drag-preview';Array.prototype.forEach.call(g.querySelectorAll('[id]'),function(n){n.id+='-drag-preview'});g.classList.remove('armed');g.classList.add('ghost');
+    g.style.width=r.width+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';
+    document.body.appendChild(g);st.ghost=g;st.oy=st.y-r.top;
+    el.classList.remove('armed');el.classList.add('ph');
+    document.body.classList.add('dragging');
+    if(navigator.vibrate){try{navigator.vibrate(15)}catch(e){}}
+    requestAnimationFrame(scrollLoop);
+  }
+
+  function move(e){
+    if(!st||e.pointerId!==st.id)return;
+    if(!dragging){
+      var dist=Math.hypot(e.clientX-st.x,e.clientY-st.y);
+      if(st.type==='touch'){
+        if(dist>8){cleanup(false)} // usuário quer rolar a tela
+      }else if(dist>4){
+        activate();
+      }
+      if(!dragging)return;
+    }
+    e.preventDefault();
+    st.lastY=e.clientY;
+    st.ghost.style.top=(e.clientY-st.oy)+'px';
+    reorder(e.clientY);
+  }
+
+  function reorder(y){
+    var els=Array.prototype.slice.call(list.querySelectorAll('.item')).filter(function(n){return n!==st.el});
+    var before=null;
+    for(var i=0;i<els.length;i++){
+      var r=els[i].getBoundingClientRect();
+      if(y<r.top+r.height/2){before=els[i];break}
+    }
+    if(before){if(st.el.nextSibling!==before)list.insertBefore(st.el,before)}
+    else if(list.lastElementChild!==st.el)list.appendChild(st.el);
+  }
+
+  function scrollLoop(){
+    if(!dragging||!st)return;
+    var y=st.lastY,h=window.innerHeight;
+    if(y<90)window.scrollBy(0,-Math.ceil((90-y)/6));
+    else if(y>h-90)window.scrollBy(0,Math.ceil((y-(h-90))/6));
+    if(st.ghost)reorder(y);
+    requestAnimationFrame(scrollLoop);
+  }
+
+  function end(e){
+    if(!st||e.pointerId!==st.id)return;
+    cleanup(dragging&&e.type==='pointerup');
+  }
+
+  function cleanup(commit){
+    if(!st)return;
+    clearTimeout(st.timer);
+    window.removeEventListener('pointermove',move);
+    window.removeEventListener('pointerup',end);
+    window.removeEventListener('pointercancel',end);
+    st.el.classList.remove('armed','ph');
+    if(st.ghost)st.ghost.remove();
+    document.body.classList.remove('dragging');
+    var was=dragging;dragging=false;st=null;
+    if(was){suppress=true;setTimeout(function(){suppress=false},120)}
+    if(was){
+      if(commit){
+        var l=cur(),map={};l.forEach(function(i){map[i.id]=i});
+        var nl=Array.prototype.map.call(list.querySelectorAll('.item'),function(n){return map[n.dataset.id]}).filter(Boolean);
+        l.length=0;nl.forEach(function(x){l.push(x)});
+        save();
+      }
+      render();
+    }
+  }
+
+  // Com o modo arrastar ativo, bloqueia o scroll nativo
+  document.addEventListener('touchmove',function(e){
+    if(dragging||e.touches.length>1)e.preventDefault();
+  },{passive:false});
+
+
+  /* Menu de contexto do site */
+  var contextMenu=document.getElementById('site-context-menu'),contextTarget=null;
+  function closeContextMenu(){contextMenu.hidden=true;contextTarget=null}
+  document.addEventListener('contextmenu',function(e){
+    e.preventDefault();
+    if(contextMenu.contains(e.target))return;
+    var skill=e.target.closest('.item'),image=e.target.closest('.cell');
+    var gallery=e.target.closest('#skill-galeria-panel'),sitePanelTarget=e.target.closest('#site-details-panel');
+    var workspacePanelTarget=e.target.closest('#workspace-settings-panel');
+    var skillPanelTarget=e.target.closest('#skill-details-panel'),entryForm=e.target.closest('#skill-entry-form');
+    var workspace=e.target.closest('#skill-management-workspace');
+    contextTarget=skill?{type:'skill',id:skill.dataset.id}:image?{type:'image',id:image.dataset.id}:
+      workspacePanelTarget?{type:'workspace-panel'}:sitePanelTarget?{type:'site-panel'}:
+      skillPanelTarget?{type:'skill-panel'}:gallery?{type:'gallery'}:entryForm?{type:'entry-form'}:
+      workspace?{type:'workspace'}:{type:'page'};
+    contextMenu.querySelector('[data-action="settings"]').hidden=contextTarget.type!=='page'&&contextTarget.type!=='workspace';
+    contextMenu.querySelector('[data-action="add-skill"]').hidden=contextTarget.type!=='workspace';
+    contextMenu.querySelector('[data-action="close-workspace-settings"]').hidden=contextTarget.type!=='workspace-panel';
+    contextMenu.querySelector('[data-action="open-skill"]').hidden=contextTarget.type!=='skill';
+    contextMenu.querySelector('[data-action="remove-skill"]').hidden=contextTarget.type!=='skill';
+    contextMenu.querySelector('[data-action="remove-image"]').hidden=contextTarget.type!=='image';
+    contextMenu.querySelector('[data-action="add-gallery-images"]').hidden=contextTarget.type!=='gallery';
+    contextMenu.querySelector('[data-action="close-skill-panel"]').hidden=contextTarget.type!=='skill-panel';
+    contextMenu.querySelector('[data-action="close-site-settings"]').hidden=contextTarget.type!=='site-panel';
+    contextMenu.querySelector('[data-action="focus-skill-input"]').hidden=contextTarget.type!=='entry-form';
+    contextMenu.hidden=false;
+    var r=contextMenu.getBoundingClientRect();
+    contextMenu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-r.width-8))+'px';
+    contextMenu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-r.height-8))+'px';
+  },true);
+  contextMenu.addEventListener('click',function(e){
+    var action=e.target.closest('[data-action]');if(!action||!contextTarget)return;
+    var target=contextTarget;closeContextMenu();
+    if(action.dataset.action==='settings'){if(target.type==='workspace')openWorkspaceSettings();else openSiteSettings();return}
+    if(action.dataset.action==='add-skill'){txt.focus();return}
+    if(action.dataset.action==='close-skill-panel'){panelOpen=false;writeRouteSkillId(null);syncPanel();return}
+    if(action.dataset.action==='close-site-settings'){closeSiteSettings();return}
+    if(action.dataset.action==='close-workspace-settings'){closeWorkspaceSettings();return}
+    if(action.dataset.action==='focus-skill-input'){txt.focus();return}
+    if(action.dataset.action==='add-gallery-images'){document.getElementById('add-gallery-images-button').click();return}
+    if(target.type==='skill'){
+      var row=document.getElementById('skill-record-'+target.id);if(!row)return;
+      if(action.dataset.action==='open-skill'){closeSiteSettings();closeWorkspaceSettings();path.push(target.id);panelOpen=true;writeRouteSkillId(target.id);render()}
+      else if(action.dataset.action==='remove-skill'){var remove=row.querySelector('.del');if(remove)remove.click()}
+    }else if(target.type==='image'){
+      var tile=document.getElementById('gallery-image-'+target.id),removeImage=tile&&tile.querySelector('.x');if(removeImage)removeImage.click();
+    }
+  });
+  document.addEventListener('pointerdown',function(e){if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!contextMenu.hidden)closeContextMenu()});
+  window.addEventListener('resize',closeContextMenu);window.addEventListener('scroll',closeContextMenu,true);
+
+  list.addEventListener('dragstart',function(e){e.preventDefault()});
+
+  /* ---------- Bloqueio total de zoom ---------- */
+  ['gesturestart','gesturechange','gestureend'].forEach(function(n){
+    document.addEventListener(n,function(e){e.preventDefault()});
+  });
+  var lastEnd=0;
+  document.addEventListener('touchend',function(e){
+    var now=Date.now();
+    if(now-lastEnd<350&&!e.target.closest('textarea,button,input,label'))e.preventDefault(); // duplo toque
+    lastEnd=now;
+  },{passive:false});
+  window.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+  window.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].indexOf(e.key)>-1)e.preventDefault();
+  });
+
+  /* ---------- Painel lateral (split view) ---------- */
+  var panel=document.getElementById('skill-details-panel'), pTitle=document.getElementById('skill-title-editor'),
+      pClose=document.getElementById('close-skill-details-button'), pNotes=document.getElementById('skill-notes-editor'),
+      pGrid=document.getElementById('skill-image-gallery'), pFile=document.getElementById('gallery-image-file-input'),
+      pAdd=document.getElementById('add-gallery-images-button'), pEmpty=document.getElementById('gallery-empty-state'),
+      pWarn=document.getElementById('gallery-storage-warning'),
+      tabBtns=panel.querySelectorAll('.seg button'), views=panel.querySelectorAll('.pview'),
+      saveTimer=null, titleAtFocus='';
+
+  function node(){var n=nodes();return n.length?n[n.length-1]:null}
+  function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
+  function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(function(){saveTimer=null;save()},600)}
+  function flush(){if(saveTimer){clearTimeout(saveTimer);saveTimer=null;save()}}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)flush()});
+  window.addEventListener('pagehide',flush);
+  window.addEventListener('resize',function(){if(panel.classList.contains('open'))grow(pTitle)});
+
+  /* Imagens ficam no IndexedDB (blobs), a lista fica no item */
+  var mem={},urls={},dbp=null;
+  function warn(msg){pWarn.textContent=msg;pWarn.hidden=!msg}
+  function db(){
+    if(dbp)return dbp;
+    dbp=new Promise(function(res,rej){
+      try{
+        var r=indexedDB.open('skill-enhancer-media',1);
+        r.onupgradeneeded=function(){r.result.createObjectStore('img',{keyPath:'id'})};
+        r.onsuccess=function(){res(r.result)};
+        r.onerror=function(){rej(r.error)};
+      }catch(e){rej(e)}
+    });
+    return dbp;
+  }
+  function tx(mode,fn){
+    return db().then(function(d){return new Promise(function(res,rej){
+      var t=d.transaction('img',mode),q=fn(t.objectStore('img'));
+      t.oncomplete=function(){res(q&&q.result)};
+      t.onerror=t.onabort=function(){rej(t.error)};
+    })});
+  }
+  function putImg(id,blob){
+    mem[id]=blob;
+    return tx('readwrite',function(s){return s.put({id:id,blob:blob})}).then(function(){return true},function(){return false});
+  }
+  function getImg(id){
+    if(mem[id])return Promise.resolve(mem[id]);
+    return tx('readonly',function(s){return s.get(id)}).then(function(r){return r&&r.blob||null},function(){return null});
+  }
+  function urlFor(id){
+    if(urls[id])return Promise.resolve(urls[id]);
+    return getImg(id).then(function(b){if(!b)return null;return urls[id]||(urls[id]=URL.createObjectURL(b))});
+  }
+  function dropImg(id){
+    delete mem[id];
+    if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id]}
+    tx('readwrite',function(s){return s.delete(id)}).catch(function(){});
+  }
+  function purge(n){n.gallery.forEach(function(g){dropImg(g.id)});n.children.forEach(purge)}
+
+  /* Abas */
+  function isTabVisible(n,t){return t==='settings'||(!!n&&ensureTabs(n).indexOf(t)>-1)}
+  function applyTabVisibility(){
+    var n=node();
+    tabBtns.forEach(function(b){b.hidden=!isTabVisible(n,b.dataset.tab)});
+  }
+  function setTab(t){
+    var n=node();
+    if(!isTabVisible(n,t)){
+      var first=TAB_IDS.filter(function(id){return isTabVisible(n,id)})[0];
+      t=first||'settings';
+    }
+    tab=t;
+    applyTabVisibility();
+    tabBtns.forEach(function(b){var on=b.dataset.tab===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
+    views.forEach(function(v){v.hidden=v.dataset.view!==t});
+  }
+  tabBtns.forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab)})});
+
+  /* Settings da skill: escolher quais abas aparecem na navegação */
+  var settingsPanel=document.getElementById('skill-settings-panel');
+  function renderSkillSettings(){
+    var n=node();settingsPanel.innerHTML='';
+    if(!n)return;
+    var wrap=document.createElement('div');wrap.id='skill-tab-options';wrap.className='tab-opts';
+    var title=document.createElement('p');title.className='tab-opts-title';title.id='skill-tab-options-title';
+    title.textContent='Escolha quais abas ficam visíveis na navegação desta skill.';
+    wrap.appendChild(title);
+    var vis=ensureTabs(n);
+    TAB_DEFS.forEach(function(d){
+      var label=document.createElement('label');label.className='tab-opt';label.id='skill-tab-option-'+d[0];
+      var cb=document.createElement('input');cb.type='checkbox';cb.id='skill-tab-checkbox-'+d[0];cb.dataset.tabOption=d[0];cb.checked=vis.indexOf(d[0])>-1;
+      var name=document.createElement('span');name.className='tab-opt-name';name.textContent=d[1];
+      label.append(cb,name);wrap.appendChild(label);
+    });
+    var lock=document.createElement('label');lock.className='tab-opt locked';lock.id='skill-tab-option-settings';
+    var lcb=document.createElement('input');lcb.type='checkbox';lcb.id='skill-tab-checkbox-settings';lcb.checked=true;lcb.disabled=true;
+    var ln=document.createElement('span');ln.className='tab-opt-name';ln.textContent='Settings';
+    var lnote=document.createElement('span');lnote.className='tab-opt-note';lnote.textContent='Sempre visível';
+    lock.append(lcb,ln,lnote);wrap.appendChild(lock);
+    settingsPanel.appendChild(wrap);
+  }
+  settingsPanel.addEventListener('change',function(e){
+    var cb=e.target.closest('input[data-tab-option]');if(!cb)return;
+    var n=node();if(!n)return;
+    var id=cb.dataset.tabOption,cur=ensureTabs(n).slice(),i=cur.indexOf(id);
+    if(cb.checked&&i===-1)cur.push(id);
+    else if(!cb.checked&&i>-1)cur.splice(i,1);
+    n.tabs=TAB_IDS.filter(function(t){return cur.indexOf(t)>-1});
+    applyTabVisibility();saveSoon();
+  });
+
+  panel.querySelector('.seg').addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    var a=Array.prototype.slice.call(tabBtns).filter(function(b){return !b.hidden}),i=a.findIndex(function(b){return b.dataset.tab===tab});
+    i=(i+(e.key==='ArrowRight'?1:a.length-1))%a.length;setTab(a[i].dataset.tab);a[i].focus();
+  });
+
+  /* Sincroniza o painel com o item atual do caminho */
+  function syncPanel(){
+    var n=node(),open=!!n&&panelOpen;
+    panel.classList.toggle('open',open);
+    panel.inert=!open;
+    panel.setAttribute('aria-hidden',open?'false':'true');
+    document.body.classList.toggle('split',open||siteSettingsOpen||workspaceSettingsOpen);
+    if(!n){shownId=null;return}
+    if(shownId!==n.id){
+      shownId=n.id;
+      pTitle.value=n.text;pNotes.value=n.notes;
+      warn('');renderGallery();renderSkillSettings();
+    }
+    setTab(tab);
+    grow(pTitle);
+  }
+  pClose.addEventListener('click',function(){panelOpen=false;writeRouteSkillId(null);syncPanel()});
+
+  var sitePanel=document.getElementById('site-details-panel'),siteClose=document.getElementById('close-site-settings-button');
+  var siteTabButtons=sitePanel.querySelectorAll('[data-site-tab]'),siteTabViews=sitePanel.querySelectorAll('[data-site-view]');
+  var siteNotes=document.getElementById('site-notes-editor'),SITE_NOTES_KEY='skill-enhancer:site-notes';
+  try{siteNotes.value=localStorage.getItem(SITE_NOTES_KEY)||''}catch(e){}
+  siteNotes.addEventListener('input',function(){try{localStorage.setItem(SITE_NOTES_KEY,siteNotes.value)}catch(e){}});
+  function setSiteTab(name){
+    siteTabButtons.forEach(function(button){var selected=button.dataset.siteTab===name;button.setAttribute('aria-selected',selected?'true':'false');button.tabIndex=selected?0:-1});
+    siteTabViews.forEach(function(view){view.hidden=view.dataset.siteView!==name});
+  }
+  siteTabButtons.forEach(function(button){button.addEventListener('click',function(){setSiteTab(button.dataset.siteTab)})});
+  function openSiteSettings(){
+    closeWorkspaceSettings();panelOpen=false;syncPanel();siteSettingsOpen=true;sitePanel.classList.add('open');sitePanel.inert=false;sitePanel.setAttribute('aria-hidden','false');document.body.classList.add('split');
+  }
+  function closeSiteSettings(){
+    siteSettingsOpen=false;sitePanel.classList.remove('open');sitePanel.inert=true;sitePanel.setAttribute('aria-hidden','true');document.body.classList.toggle('split',(panelOpen&&!!node())||workspaceSettingsOpen);
+  }
+  var workspaceSettingsPanel=document.getElementById('workspace-settings-panel');
+  var closeWorkspaceSettingsButton=document.getElementById('close-workspace-settings-button');
+  var workspaceTabButtons=workspaceSettingsPanel.querySelectorAll('[data-workspace-tab]');
+  var workspaceTabViews=workspaceSettingsPanel.querySelectorAll('[data-workspace-view]');
+  var workspaceNotes=document.getElementById('workspace-notes-editor'),WORKSPACE_NOTES_KEY='skill-enhancer:workspace-notes';
+  try{workspaceNotes.value=localStorage.getItem(WORKSPACE_NOTES_KEY)||''}catch(e){}
+  workspaceNotes.addEventListener('input',function(){try{localStorage.setItem(WORKSPACE_NOTES_KEY,workspaceNotes.value)}catch(e){}});
+  function setWorkspaceTab(name){
+    workspaceTabButtons.forEach(function(button){var selected=button.dataset.workspaceTab===name;button.setAttribute('aria-selected',selected?'true':'false');button.tabIndex=selected?0:-1});
+    workspaceTabViews.forEach(function(view){view.hidden=view.dataset.workspaceView!==name});
+  }
+  workspaceTabButtons.forEach(function(button){button.addEventListener('click',function(){setWorkspaceTab(button.dataset.workspaceTab)})});
+  workspaceSettingsPanel.querySelector('#workspace-settings-tabs').addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    var buttons=Array.prototype.slice.call(workspaceTabButtons),index=buttons.findIndex(function(button){return button.getAttribute('aria-selected')==='true'});
+    index=(index+(e.key==='ArrowRight'?1:buttons.length-1))%buttons.length;setWorkspaceTab(buttons[index].dataset.workspaceTab);buttons[index].focus();
+  });
+  function openWorkspaceSettings(){
+    closeSiteSettings();panelOpen=false;syncPanel();workspaceSettingsOpen=true;workspaceSettingsPanel.classList.add('open');workspaceSettingsPanel.inert=false;workspaceSettingsPanel.setAttribute('aria-hidden','false');document.body.classList.add('split');
+  }
+  function closeWorkspaceSettings(){
+    workspaceSettingsOpen=false;workspaceSettingsPanel.classList.remove('open');workspaceSettingsPanel.inert=true;workspaceSettingsPanel.setAttribute('aria-hidden','true');document.body.classList.toggle('split',(panelOpen&&!!node())||siteSettingsOpen);
+  }
+  closeWorkspaceSettingsButton.addEventListener('click',closeWorkspaceSettings);
+  siteClose.addEventListener('click',closeSiteSettings);
+  sitePanel.querySelector('#site-settings-tabs').addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    var buttons=Array.prototype.slice.call(siteTabButtons),index=buttons.findIndex(function(button){return button.getAttribute('aria-selected')==='true'});
+    index=(index+(e.key==='ArrowRight'?1:buttons.length-1))%buttons.length;setSiteTab(buttons[index].dataset.siteTab);buttons[index].focus();
+  });
+
+
+  /* Título editável */
+  function liveTitle(n){
+    var tb=document.querySelectorAll('#skill-navigation-breadcrumbs .trail button');
+    if(tb.length)tb[tb.length-1].textContent=n.text;
+    txt.placeholder='Novo sub-item em “'+short(n.text)+'”';
+  }
+  pTitle.addEventListener('focus',function(){var n=node();titleAtFocus=n?n.text:''});
+  pTitle.addEventListener('input',function(){
+    var n=node();if(!n)return;
+    var v=pTitle.value.replace(/[\r\n]+/g,' ');
+    if(v!==pTitle.value)pTitle.value=v;
+    grow(pTitle);
+    if(v.trim()){n.text=v.trim();liveTitle(n);saveSoon()}
+  });
+  pTitle.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();pTitle.blur()}
+    else if(e.key==='Escape'){
+      var n=node();if(n){n.text=titleAtFocus;pTitle.value=titleAtFocus;liveTitle(n);saveSoon()}
+      pTitle.blur();
+    }
+  });
+  pTitle.addEventListener('blur',function(){var n=node();if(!n)return;pTitle.value=n.text;grow(pTitle)});
+
+  /* Notas */
+  pNotes.addEventListener('input',function(){var n=node();if(!n)return;n.notes=pNotes.value;saveSoon()});
+
+  /* Galeria */
+  function renderGallery(){
+    var n=node();pGrid.innerHTML='';
+    if(!n){pEmpty.hidden=false;return}
+    pEmpty.hidden=n.gallery.length>0;
+    n.gallery.forEach(function(g){
+      var c=document.createElement('div');c.id='gallery-image-'+g.id;c.className='cell';c.dataset.id=g.id;
+      var im=document.createElement('img');im.id='gallery-image-preview-'+g.id;im.alt=g.name||'Imagem';im.decoding='async';im.loading='lazy';
+      var x=document.createElement('button');x.id='remove-gallery-image-'+g.id;x.className='x';x.type='button';x.setAttribute('aria-label','Remover imagem');x.textContent='✕';
+      c.append(im,x);pGrid.appendChild(c);
+      urlFor(g.id).then(function(u){if(u)im.src=u;else c.classList.add('missing')});
+    });
+  }
+  function addFiles(files){
+    var n=node();if(!n)return;
+    var arr=Array.prototype.filter.call(files,function(f){return /^image\//.test(f.type)});
+    if(!arr.length)return;
+    var ps=arr.map(function(f){var id=newId();n.gallery.push({id:id,name:f.name});return putImg(id,f)});
+    if(shownId===n.id)renderGallery();
+    save();
+    Promise.all(ps).then(function(r){
+      if(r.indexOf(false)>-1)warn('Armazenamento do navegador indisponível: algumas imagens só ficam até fechar a página.');
+    });
+  }
+  pAdd.addEventListener('click',function(){pFile.click()});
+  pFile.addEventListener('change',function(){addFiles(pFile.files);pFile.value=''});
+  pGrid.addEventListener('click',function(e){
+    var b=e.target.closest('.x');if(!b)return;
+    var n=node(),id=b.closest('.cell').dataset.id;if(!n)return;
+    for(var k=0;k<n.gallery.length;k++)if(n.gallery[k].id===id){n.gallery.splice(k,1);break}
+    dropImg(id);save();renderGallery();
+  });
+  var gv=panel.querySelector('[data-view=galeria]');
+  gv.addEventListener('dragover',function(e){e.preventDefault()});
+  gv.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer)addFiles(e.dataTransfer.files)});
+
+
+  txt.disabled=true;load();
+})();
+</script>
+
+
+</body>
+</html>
